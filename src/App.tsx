@@ -1,10 +1,20 @@
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Footer from './components/layout/Footer'
+import Header from './components/layout/Header'
+import HomePage from './pages/HomePage'
+import './index.css'
 
 function App() {
   return (
-    <>
-      <h1 className="font-bold text-3xl">Calcular meu IRA</h1>
-    </>
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/semesters" element={<HomePage />} />
+        <Route path="*" element={<Navigate to="/semesters" replace />} />
+      </Routes>
+      <Footer />
+    </BrowserRouter>
   )
 }
 
