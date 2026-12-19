@@ -3,17 +3,22 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 const Footer = () => {
   return (
-    <>
-      <footer className="bg-[var(--section-bg)] p-4 text-center text-[color:var(--text-color)]">
-        <p className="mb-1.5">
-          Desenvolvido com <FontAwesomeIcon icon={faHeart} /> para UFC
-        </p>
-        <p>
-          © 2026 <a href="https://github.com/UxieGu1">Guilherme Freires de Sousa</a> | Licenciado
-          sob Apache License 2.0
-        </p>
-      </footer>
-    </>
+    <footer className="mt-auto border-t border-[color:var(--color-border)] bg-[var(--color-surface)] px-4 py-6 text-center text-sm text-[color:var(--color-text-muted)]">
+      <p className="mb-1.5">
+        Desenvolvido com{' '}
+        <FontAwesomeIcon className="text-[color:var(--color-danger)]" icon={faHeart} /> para a UFC
+      </p>
+      <p>
+        © 2026{' '}
+        <a
+          className="text-[color:var(--color-text)] underline-offset-4 hover:underline"
+          href="https://github.com/UxieGu1"
+        >
+          Guilherme Freires de Sousa
+        </a>{' '}
+        · Apache License 2.0
+      </p>
+    </footer>
   )
 }
 

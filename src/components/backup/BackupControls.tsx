@@ -11,6 +11,12 @@ interface BackupControlsProps {
 
 export function BackupControls({ data, onImport, onClear }: BackupControlsProps) {
   const [message, setMessage] = useState('')
+  const [confirmClear, setConfirmClear] = useState(false)
+  const isError = message.startsWith('Não foi') || message.startsWith('O arquivo')
+  const isSuccess =
+    message === 'Backup exportado.' ||
+    message === 'Backup importado com sucesso.' ||
+    message === 'Dados removidos.'
 
   const exportBackup = () => {
     try {
@@ -60,24 +66,27 @@ export function BackupControls({ data, onImport, onClear }: BackupControlsProps)
   }
 
   const clearData = () => {
-    if (!window.confirm('Isso apagará todos os dados salvos. Deseja continuar?')) return
     onClear()
+    setConfirmClear(false)
     setMessage('Dados removidos.')
   }
 
   return (
-    <section className="my-5 rounded-lg border border-[color:var(--border-color)] bg-[var(--form-bg)] p-5">
-      <h2 className="mb-4 text-lg font-bold">Backup dos dados</h2>
-      <div className="flex flex-wrap gap-2.5">
-        <button
-          className="inline-flex items-center gap-2 rounded bg-[#17a2b8] px-4 py-2 text-white hover:bg-[#138496]"
-          type="button"
-          onClick={exportBackup}
-        >
+    <section className="surface-panel my-6 p-4 sm:p-5" aria-labelledby="backup-heading">
+      <div className="mb-4">
+        <h2 className="text-lg font-bold" id="backup-heading">
+          Backup dos dados
+        </h2>
+        <p className="mt-1 text-sm text-[color:var(--color-text-muted)]">
+          Exporte seus dados para guardar uma cópia ou restaure um backup anterior.
+        </p>
+      </div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+        <button className="button-secondary" type="button" onClick={exportBackup}>
           <Download size={18} />
           Exportar backup
         </button>
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded bg-[#17a2b8] px-4 py-2 text-white hover:bg-[#138496]">
+        <label className="button-secondary cursor-pointer">
           <FileUp size={18} />
           Importar backup
           <input
@@ -87,16 +96,41 @@ export function BackupControls({ data, onImport, onClear }: BackupControlsProps)
             onChange={importBackup}
           />
         </label>
-        <button
-          className="inline-flex items-center gap-2 rounded bg-[#dc3545] px-4 py-2 text-white hover:bg-[#c82333]"
-          type="button"
-          onClick={clearData}
-        >
+        <button className="button-danger" type="button" onClick={() => setConfirmClear(true)}>
           <Trash2 size={18} />
           Limpar dados
         </button>
       </div>
-      <output className="mt-3 block text-sm text-[color:var(--text-secondary)]" aria-live="polite">
+      {confirmClear && (
+        <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[color:var(--color-danger)]/40 bg-[var(--warning-bg)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm" role="alert">
+            Tem certeza? Esta ação apagará todos os semestres, disciplinas e estatísticas salvos.
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <button
+              className="button-secondary"
+              type="button"
+              onClick={() => setConfirmClear(false)}
+            >
+              Cancelar
+            </button>
+            <button className="button-danger" type="button" onClick={clearData}>
+              Apagar dados
+            </button>
+          </div>
+        </div>
+      )}
+      <output
+        className={`mt-3 block text-sm ${
+          isError
+            ? 'text-[color:var(--color-danger)]'
+            : isSuccess
+              ? 'text-[color:var(--color-success)]'
+              : 'text-[color:var(--color-text-muted)]'
+        }`}
+        aria-live="polite"
+        role={isError ? 'alert' : 'status'}
+      >
         {message}
       </output>
     </section>

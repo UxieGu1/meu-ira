@@ -16,50 +16,56 @@ const Header = () => {
   counterUrl.searchParams.set('tz', 'UTC')
 
   return (
-    <>
-      <header className="flex flex-wrap items-center justify-between gap-5 border-b border-[color:var(--border-color)] bg-[var(--header-bg)] px-6 py-4 text-white shadow-[0_2px_10px_rgba(0,0,0,0.1)] max-[700px]:justify-center">
-        <div className="flex flex-row items-center gap-[14px]">
-          <div className="">
-            <img className="h-[42px] w-[42px]" src={logo} alt="" />
-          </div>
-          <h1 className="text-[1.6rem]">Meu IRA</h1>
-        </div>
-        <nav className="flex flex-wrap items-center gap-[14px] max-[700px]:justify-center max-[700px]:gap-2.5">
+    <header className="border-b border-[color:var(--color-border)] bg-[var(--color-surface)]">
+      <div className="mx-auto flex min-h-16 w-full max-w-[76rem] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <a
+          className="flex min-w-0 items-center gap-3 text-[color:var(--color-text)] no-underline"
+          href="/"
+          aria-label="Meu IRA, início"
+        >
+          <img className="h-12 w-11 shrink-0" src={logo} alt="" />
+          <span className="truncate text-lg font-bold tracking-tight">Meu IRA</span>
+        </a>
+        <nav className="flex items-center gap-2" aria-label="Navegação principal">
           <a
-            className="animate-[rainbow_3s_ease_infinite] rounded bg-[linear-gradient(45deg,#ff6b6b,#4ecdc4,#45b7d1,#96ceb4,#ffeaa7,#fd79a8)] bg-[length:400%_400%] px-2.5 py-[5px] font-mono text-xs text-[#252525] no-underline shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-transform duration-300 hover:scale-105 hover:rotate-[5deg] active:scale-95"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-raised)] hover:text-[color:var(--color-text)] max-[420px]:px-2"
             target="_blank"
             rel="noreferrer"
             href="https://github.com/UxieGu1/meu-ira?tab=readme-ov-file#doe"
           >
-            me doe uma pinga
+            Apoie o projeto
           </a>
           <a
-            className="text-[color:var(--fa-color)] text-xl transition-colors duration-300"
+            className="icon-button"
             href="https://github.com/UxieGu1/meu-ira"
             aria-label="Repositório do Meu IRA no GitHub"
+            target="_blank"
+            rel="noreferrer"
           >
             <FontAwesomeIcon icon={faGithub} />
           </a>
-          <img className="max-w-full" src={counterUrl.toString()} alt="Contador de visualizações" />
           <button
-            className="cursor-pointer whitespace-nowrap rounded-[20px] border border-[rgba(255,255,255,0.3)] bg-transparent p-4 text-sm text-white transition-colors duration-300 hover:bg-white/10"
+            className="icon-button border border-[color:var(--color-border)]"
             onClick={toggleTheme}
             id="theme-toggle"
-            aria-label="Alternar tema"
+            type="button"
+            aria-label={`Alternar para tema ${isLightMode ? 'escuro' : 'claro'}`}
+            title={`Tema ${isLightMode ? 'claro' : 'escuro'}`}
           >
-            <FontAwesomeIcon
-              icon={isLightMode ? faSun : faMoon}
-              className={isLightMode ? 'text-amber-300' : 'text-blue-400'}
-            />
+            <FontAwesomeIcon icon={isLightMode ? faSun : faMoon} />
           </button>
-          {themeError && (
-            <output className="text-xs" aria-live="polite">
-              {themeError}
-            </output>
-          )}
         </nav>
-      </header>
-    </>
+      </div>
+      {themeError && (
+        <output
+          className="mx-auto block w-full max-w-[76rem] px-4 pb-2 text-xs text-[color:var(--color-danger)]"
+          aria-live="polite"
+        >
+          {themeError}
+        </output>
+      )}
+      <img className="sr-only" src={counterUrl.toString()} alt="Contador de visualizações" />
+    </header>
   )
 }
 

@@ -2,7 +2,8 @@ import { QRCodeSVG } from 'qrcode.react'
 import { useEffect, useRef, useState } from 'react'
 import { Copy, X } from 'lucide-react'
 
-const pixCode = '094.453.623-90'
+const pixCode =
+  '00020126330014BR.GOV.BCB.PIX0111094453623905204000053039865802BR5925Guilherme Freires de Sous6009SAO PAULO62140510JWv5Fzmwig63048B90'
 
 export function DonationBanner() {
   const [isOpen, setIsOpen] = useState(false)
@@ -37,11 +38,17 @@ export function DonationBanner() {
     <>
       <section
         id="doe"
-        className="my-5 overflow-hidden rounded-lg border border-[color:var(--border-color)] bg-[var(--form-bg)] transition-colors duration-300"
+        className="my-6 flex flex-col items-start justify-between gap-3 rounded-xl border border-[color:var(--color-border)] bg-[var(--color-surface)] p-4 sm:flex-row sm:items-center sm:px-5"
         aria-label="Apoie o projeto"
       >
+        <div>
+          <h2 className="font-semibold">Ajude a manter o projeto</h2>
+          <p className="mt-1 text-sm text-[color:var(--color-text-muted)]">
+            Se este painel é útil para você, apoie o desenvolvimento.
+          </p>
+        </div>
         <button
-          className="block w-full cursor-pointer select-none overflow-hidden bg-[#252525] py-3 text-white"
+          className="button-secondary w-full sm:w-auto"
           type="button"
           onClick={() => {
             setCopyMessage('')
@@ -50,17 +57,7 @@ export function DonationBanner() {
           aria-haspopup="dialog"
           aria-expanded={isOpen}
         >
-          <span
-            className="flex w-max animate-[walk_24s_linear_infinite] motion-reduce:animate-none"
-            aria-hidden="true"
-          >
-            {Array.from({ length: 8 }, (_, index) => (
-              <span className="whitespace-nowrap" key={index}>
-                Me doe um crédito do RU •{' '}
-              </span>
-            ))}
-          </span>
-          <span className="sr-only">Abrir opções de doação por Pix</span>
+          Apoiar com Pix
         </button>
       </section>
 
@@ -79,10 +76,10 @@ export function DonationBanner() {
             tabIndex={-1}
           />
           <div className="relative z-10 flex min-h-full items-center justify-center">
-            <section className="relative my-auto w-full max-w-[400px] rounded-xl bg-[var(--section-bg)] p-6 text-center text-[color:var(--text-color)] shadow-[0_5px_15px_rgba(0,0,0,0.3)]">
+            <section className="surface-panel relative my-auto w-full max-w-[400px] p-6 text-center text-[color:var(--color-text)] shadow-[var(--shadow-card)]">
               <button
                 ref={closeButtonRef}
-                className="absolute right-3 top-3 rounded p-2 text-[color:var(--text-secondary)] hover:text-[color:var(--text-color)]"
+                className="icon-button absolute right-3 top-3"
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Fechar janela de doação"
@@ -99,11 +96,7 @@ export function DonationBanner() {
               <div className="mx-auto mb-4 inline-block rounded-lg bg-white p-3">
                 <QRCodeSVG value={pixCode} size={200} level="M" />
               </div>
-              <button
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1de840] px-5 py-3 font-semibold text-[#17211a] transition hover:brightness-95 active:scale-[0.98]"
-                type="button"
-                onClick={copyPixCode}
-              >
+              <button className="button-primary" type="button" onClick={copyPixCode}>
                 <Copy size={18} />
                 Copiar chave Pix
               </button>
@@ -112,7 +105,7 @@ export function DonationBanner() {
                   Mostrar código Pix
                 </summary>
                 <textarea
-                  className="mt-2 w-full resize-none rounded border border-[color:var(--border-color)] bg-[var(--container-bg)] p-2 text-xs text-[color:var(--text-color)]"
+                  className="field mt-2 resize-none text-xs"
                   aria-label="Código Pix para cópia manual"
                   readOnly
                   rows={3}
@@ -120,7 +113,10 @@ export function DonationBanner() {
                   onFocus={(event) => event.currentTarget.select()}
                 />
               </details>
-              <output className="mt-3 block min-h-5 text-sm" aria-live="polite">
+              <output
+                className="mt-3 block min-h-5 text-sm text-[color:var(--color-text-muted)]"
+                aria-live="polite"
+              >
                 {copyMessage}
               </output>
             </section>

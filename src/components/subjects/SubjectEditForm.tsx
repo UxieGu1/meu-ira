@@ -35,14 +35,14 @@ export function SubjectEditForm({ subject, onSave, onCancel }: SubjectEditFormPr
 
   return (
     <form
-      className="grid w-full grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,4fr)_1fr_1fr_1.5fr_auto_auto]"
+      className="grid w-full grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(8rem,0.7fr)_minmax(8rem,0.7fr)_minmax(10rem,1fr)_auto_auto]"
       onSubmit={handleSubmit}
     >
       <label className="sr-only" htmlFor={`${formId}-name`}>
         Nome da disciplina
       </label>
       <input
-        className="min-w-0 rounded border border-[color:var(--border-color)] bg-[var(--subject-bg)] px-3 py-2 text-[color:var(--text-color)]"
+        className="field"
         id={`${formId}-name`}
         value={name}
         onChange={(event) => setName(event.target.value)}
@@ -53,7 +53,7 @@ export function SubjectEditForm({ subject, onSave, onCancel }: SubjectEditFormPr
         Carga horária
       </label>
       <select
-        className="min-w-0 rounded border border-[color:var(--border-color)] bg-[var(--subject-bg)] px-3 py-2 text-[color:var(--text-color)]"
+        className="field"
         id={`${formId}-hours`}
         value={hours}
         onChange={(event) => setHours(Number(event.target.value))}
@@ -70,7 +70,7 @@ export function SubjectEditForm({ subject, onSave, onCancel }: SubjectEditFormPr
         Nota
       </label>
       <input
-        className="min-w-0 rounded border border-[color:var(--border-color)] bg-[var(--subject-bg)] px-3 py-2 text-[color:var(--text-color)] disabled:opacity-60"
+        className="field"
         id={`${formId}-grade`}
         type="number"
         placeholder={gradeNotRequired ? 'Sem nota' : 'Nota (0–10)'}
@@ -87,7 +87,7 @@ export function SubjectEditForm({ subject, onSave, onCancel }: SubjectEditFormPr
         Situação da disciplina
       </label>
       <select
-        className="min-w-0 rounded border border-[color:var(--border-color)] bg-[var(--subject-bg)] px-3 py-2 text-[color:var(--text-color)]"
+        className="field"
         id={`${formId}-status`}
         value={status}
         onChange={(event) => {
@@ -103,15 +103,11 @@ export function SubjectEditForm({ subject, onSave, onCancel }: SubjectEditFormPr
         ))}
       </select>
 
-      <button
-        className="inline-flex items-center justify-center rounded bg-[#4caf50] p-2 text-white hover:bg-[#45a049]"
-        type="submit"
-        aria-label="Salvar disciplina"
-      >
+      <button className="button-primary" type="submit" aria-label="Salvar disciplina">
         <Check size={18} />
       </button>
       <button
-        className="inline-flex items-center justify-center rounded bg-red-500 p-2 text-white hover:bg-red-600"
+        className="button-danger"
         type="button"
         onClick={onCancel}
         aria-label="Cancelar edição"

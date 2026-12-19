@@ -19,11 +19,14 @@ export function SemesterList({
   onRemoveSemester,
 }: SemesterListProps) {
   return (
-    <section className="mb-6 grid gap-5">
+    <div className="mb-6 grid gap-4">
       {semesters.length === 0 ? (
-        <p className="p-5 text-center text-[color:var(--text-secondary)]">
-          Nenhum semestre cadastrado. Adicione um semestre para começar.
-        </p>
+        <div className="surface-panel px-5 py-10 text-center">
+          <p className="font-medium">Ainda não há semestres cadastrados</p>
+          <p className="mt-1 text-sm text-[color:var(--color-text-muted)]">
+            Adicione um semestre ou importe seu histórico para começar.
+          </p>
+        </div>
       ) : (
         semesters.map((semester) => (
           <SemesterCard
@@ -36,6 +39,6 @@ export function SemesterList({
           />
         ))
       )}
-    </section>
+    </div>
   )
 }
